@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
@@ -39,7 +39,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-maven-
 
-      - name: Cache Sonar scanner cache
+      - name: Cache SonarQube scanner cache
         uses: actions/cache@v4
         with:
           path: ~/.sonar/cache
@@ -62,7 +62,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ env.SONAR_HOST_URL }}
         with:
-          pollingTimeoutSec: 600
+          pollingTimeoutSec: "600"
 
   docker-build-push:
     if: github.event_name == 'push'
@@ -74,7 +74,7 @@ jobs:
       image_tag: ${{ steps.set-outputs.outputs.image_tag }}
     steps:
       - name: Checkout source
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v3
@@ -110,7 +110,7 @@ jobs:
     needs: docker-build-push
     steps:
       - name: Checkout workflow repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Install yq
         run: |
